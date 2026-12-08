@@ -1,6 +1,6 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ancestorsFarthestFirst, entityDir, globalConfigDir, resolveLayers } from "../src/lib/paths";
+import { ancestorsFarthestFirst, entityDir, globalConfigDir, resolveLayers } from "../extension/src/lib/paths";
 
 const home = "/Users/dev";
 

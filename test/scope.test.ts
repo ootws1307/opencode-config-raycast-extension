@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import type { LoadedSchema } from "../src/lib/schema-store";
-import { globalScopes, loadScopeState, projectScopes, scopeFileLabel } from "../src/lib/scope";
+import type { LoadedSchema } from "../extension/src/lib/schema-store";
+import { globalScopes, loadScopeState, projectScopes, scopeFileLabel } from "../extension/src/lib/scope";
 import { loadBundledSchema, tempDir } from "./helpers";
 
 const schemas = { opencode: loadBundledSchema("config"), cli: loadBundledSchema("cli") };

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { listFields } from "../src/lib/fields";
-import { mergeLayers } from "../src/lib/merge";
+import { listFields } from "../extension/src/lib/fields";
+import { mergeLayers } from "../extension/src/lib/merge";
 import { fixture, loadBundledSchema } from "./helpers";
 
 const schema = loadBundledSchema("config");

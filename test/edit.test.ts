@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { parseConfigText, readConfigFile } from "../src/lib/config-file";
-import { commitChanges, fileVersion, planChanges, StaleFileError, ValidationError } from "../src/lib/edit";
+import { parseConfigText, readConfigFile } from "../extension/src/lib/config-file";
+import { commitChanges, fileVersion, planChanges, StaleFileError, ValidationError } from "../extension/src/lib/edit";
 import { loadBundledSchema, tempDir } from "./helpers";
 
 const schema = loadBundledSchema("config");

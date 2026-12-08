@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sectionOfKey, sectionsFor } from "../src/lib/sections";
+import { sectionOfKey, sectionsFor } from "../extension/src/lib/sections";
 import { loadBundledSchema } from "./helpers";
 
 describe("sectionsFor", () => {

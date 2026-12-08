@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { applyChanges } from "../src/lib/config-file";
-import { unifiedDiff } from "../src/lib/diff";
+import { applyChanges } from "../extension/src/lib/config-file";
+import { unifiedDiff } from "../extension/src/lib/diff";
 
 describe("unifiedDiff", () => {
   it("shows changed lines with context", () => {

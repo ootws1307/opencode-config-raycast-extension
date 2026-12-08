@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeLayers, sourcesOf, winningLayer } from "../src/lib/merge";
+import { mergeLayers, sourcesOf, winningLayer } from "../extension/src/lib/merge";
 
 describe("mergeLayers", () => {
   const result = mergeLayers([

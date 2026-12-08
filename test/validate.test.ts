@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateConfig } from "../src/lib/validate";
+import { validateConfig } from "../extension/src/lib/validate";
 import { fixture, loadBundledSchema } from "./helpers";
 
 const schema = loadBundledSchema("config");

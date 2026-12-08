@@ -11,7 +11,7 @@ import {
   restoreBackup,
   updateConfigFile,
   writeConfigFile,
-} from "../src/lib/config-file";
+} from "../extension/src/lib/config-file";
 import { fixtureText, tempDir } from "./helpers";
 
 describe("parseConfigText", () => {

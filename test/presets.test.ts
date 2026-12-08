@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { previewTransform } from "../src/lib/change-preview";
+import { previewTransform } from "../extension/src/lib/change-preview";
 import {
   applyPreset,
   BUILT_IN_PRESETS,
@@ -18,8 +18,8 @@ import {
   replacedKeys,
   scrubSecrets,
   serializePreset,
-} from "../src/lib/presets";
-import { validateConfig } from "../src/lib/validate";
+} from "../extension/src/lib/presets";
+import { validateConfig } from "../extension/src/lib/validate";
 import { loadBundledSchema, tempDir } from "./helpers";
 
 const schema = loadBundledSchema("config");

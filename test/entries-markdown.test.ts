@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkEntity, listSkills, modernFrontmatter, skillTemplate } from "../src/lib/entities";
+import { checkEntity, listSkills, modernFrontmatter, skillTemplate } from "../extension/src/lib/entities";
 import {
   copyName,
   entryNameError,
@@ -12,7 +12,7 @@ import {
   renameChanges,
   replaceItem,
   toggleChange,
-} from "../src/lib/entries";
+} from "../extension/src/lib/entries";
 import {
   entityFileName,
   entityFilePath,
@@ -20,7 +20,7 @@ import {
   listMarkdownEntities,
   parseMarkdown,
   serializeMarkdown,
-} from "../src/lib/markdown";
+} from "../extension/src/lib/markdown";
 import { loadBundledSchema, tempDir } from "./helpers";
 
 const schema = loadBundledSchema("config");

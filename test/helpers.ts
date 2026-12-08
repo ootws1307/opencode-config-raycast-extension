@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { parseConfigText } from "../src/lib/config-file";
-import type { RootSchema } from "../src/lib/schema";
+import { parseConfigText } from "../extension/src/lib/config-file";
+import type { RootSchema } from "../extension/src/lib/schema";
 
 export const root = path.resolve(__dirname, "..");
 
 export function loadBundledSchema(kind: "config" | "cli"): RootSchema {
-  return JSON.parse(fs.readFileSync(path.join(root, "assets", "schema", `${kind}.json`), "utf8"));
+  return JSON.parse(fs.readFileSync(path.join(root, "extension", "assets", "schema", `${kind}.json`), "utf8"));
 }
 
 export function fixtureText(name: string): string {

@@ -9,10 +9,10 @@ import {
   mcpFormValues,
   parseModelLines,
   providerFormValues,
-} from "../src/lib/forms";
-import { validateConfig } from "../src/lib/validate";
-import { diffToChanges } from "../src/lib/migrations";
-import { toggleChange, valueBelow } from "../src/lib/entries";
+} from "../extension/src/lib/forms";
+import { validateConfig } from "../extension/src/lib/validate";
+import { diffToChanges } from "../extension/src/lib/migrations";
+import { toggleChange, valueBelow } from "../extension/src/lib/entries";
 import { fixture, loadBundledSchema } from "./helpers";
 
 const schema = loadBundledSchema("config");

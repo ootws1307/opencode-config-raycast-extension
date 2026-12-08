@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyChanges, parseConfigText } from "../src/lib/config-file";
+import { applyChanges, parseConfigText } from "../extension/src/lib/config-file";
 
 describe("applyChanges with non-object parents", () => {
   it("replaces a null parent with an object", () => {

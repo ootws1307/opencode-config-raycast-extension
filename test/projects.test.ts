@@ -9,7 +9,7 @@ import {
   ProjectList,
   removeProject,
   scanForProjects,
-} from "../src/lib/projects";
+} from "../extension/src/lib/projects";
 import { tempDir } from "./helpers";
 
 function touch(file: string) {

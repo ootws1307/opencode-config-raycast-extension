@@ -7,7 +7,7 @@ import {
   resolveRef,
   schemaAt,
   topLevelFields,
-} from "../src/lib/schema";
+} from "../extension/src/lib/schema";
 import { fixture, loadBundledSchema } from "./helpers";
 
 const schema = loadBundledSchema("config");

@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { parseConfigText } from "../src/lib/config-file";
-import { diagnoseDocument, diagnoseLegacyDirs } from "../src/lib/doctor";
-import type { Scope } from "../src/lib/scope";
-import { findSecrets, maskSecret, moveSecretToFile, secretFileName } from "../src/lib/secrets";
+import { parseConfigText } from "../extension/src/lib/config-file";
+import { diagnoseDocument, diagnoseLegacyDirs } from "../extension/src/lib/doctor";
+import type { Scope } from "../extension/src/lib/scope";
+import { findSecrets, maskSecret, moveSecretToFile, secretFileName } from "../extension/src/lib/secrets";
 import { fixtureText, loadBundledSchema, tempDir } from "./helpers";
 
 const schema = loadBundledSchema("config");

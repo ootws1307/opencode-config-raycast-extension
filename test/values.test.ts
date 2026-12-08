@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { schemaAt } from "../src/lib/schema";
+import { schemaAt } from "../extension/src/lib/schema";
 import {
   editorFor,
   formatStringMap,
@@ -10,7 +10,7 @@ import {
   parseStringMap,
   previewValue,
   splitCommand,
-} from "../src/lib/values";
+} from "../extension/src/lib/values";
 import { loadBundledSchema } from "./helpers";
 
 const schema = loadBundledSchema("config");

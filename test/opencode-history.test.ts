@@ -3,8 +3,8 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { mergeRecent, projectFolders, recentProjects } from "../src/lib/opencode-history";
-import { combineProjects } from "../src/lib/projects";
+import { mergeRecent, projectFolders, recentProjects } from "../extension/src/lib/opencode-history";
+import { combineProjects } from "../extension/src/lib/projects";
 import { tempDir } from "./helpers";
 
 /** The same read-only query `executeSQL` runs, with Node's own SQLite. */

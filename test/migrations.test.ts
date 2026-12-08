@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { applyChanges, parseConfigText } from "../src/lib/config-file";
-import { diffToChanges, groupForKey, MIGRATION_GROUPS, migrateConfig } from "../src/lib/migrations";
-import { findDeprecated } from "../src/lib/schema";
-import { validateConfig } from "../src/lib/validate";
+import { applyChanges, parseConfigText } from "../extension/src/lib/config-file";
+import { diffToChanges, groupForKey, MIGRATION_GROUPS, migrateConfig } from "../extension/src/lib/migrations";
+import { findDeprecated } from "../extension/src/lib/schema";
+import { validateConfig } from "../extension/src/lib/validate";
 import { fixture, fixtureText, loadBundledSchema, root } from "./helpers";
 
 const schema = loadBundledSchema("config");
