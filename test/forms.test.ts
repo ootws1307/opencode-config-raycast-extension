@@ -208,3 +208,11 @@ describe("forms round-trip the V2 fixture", () => {
     }
   });
 });
+
+describe("legacy entity values", () => {
+  it("keep a V1 variant as part of the model", () => {
+    expect(entityFormValues("agents", { model: "acme/large", variant: "high" }).model).toBe("acme/large#high");
+    expect(entityFormValues("commands", { model: "acme/large#low", variant: "high" }).model).toBe("acme/large#low");
+    expect(entityFormValues("agents", { variant: "high" }).model).toBe("");
+  });
+});

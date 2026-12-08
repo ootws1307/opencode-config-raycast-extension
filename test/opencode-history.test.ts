@@ -1,3 +1,4 @@
+import { DatabaseSync } from "node:sqlite";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -6,6 +7,15 @@ import { mergeRecent, projectFolders, recentProjects } from "../src/lib/opencode
 import { combineProjects } from "../src/lib/projects";
 import { tempDir } from "./helpers";
 
+/** The same read-only query `executeSQL` runs, with Node's own SQLite. */
+async function query(db: string, sql: string): Promise<unknown[]> {
+  const database = new DatabaseSync(db, { readOnly: true });
+  try {
+    return database.prepare(sql).all();
+  } finally {
+    database.close();
+  }
+}
 describe("recent OpenCode projects", () => {
   it("merges both session tables without adding up the same sessions", () => {
     expect(
@@ -42,10 +52,15 @@ describe("recent OpenCode projects", () => {
        insert into session_v2 values ('1', null, '${project}', 100), ('2', null, '${project}', 300),
          ('3', '1', '${project}', 999), ('4', null, '${gone}', 200);`,
     ]);
-    expect(await recentProjects({ dataDir, home: "/nowhere" })).toEqual([{ dir: project, sessions: 2, lastUsed: 300 }]);
-    // No database, or no sqlite3: just no recent projects.
-    expect(await recentProjects({ dataDir: tempDir() })).toEqual([]);
-    expect(await recentProjects({ dataDir, home: "/nowhere", sqlite: "/missing/sqlite3" })).toEqual([]);
+    expect(await recentProjects({ dataDir, home: "/nowhere", query })).toEqual([
+      { dir: project, sessions: 2, lastUsed: 300 },
+    ]);
+    // No database, or one that can't be read: just no recent projects.
+    expect(await recentProjects({ dataDir: tempDir(), query })).toEqual([]);
+    const failing = async () => {
+      throw new Error("unable to open database");
+    };
+    expect(await recentProjects({ dataDir, home: "/nowhere", query: failing })).toEqual([]);
     expect(fs.existsSync(gone)).toBe(false);
   });
 

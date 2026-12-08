@@ -42,4 +42,25 @@ describe("scopes", () => {
     expect(state.merged?.value).toMatchObject({ share: "manual", snapshots: false });
     expect(state.layers.map((l) => l.kind)).toEqual(["global", "project", "dot-dir", "system"]);
   });
+
+  it("reads V1 keys in other files as their V2 form, but keeps this file's own keys", async () => {
+    const home = tempDir();
+    const project = path.join(home, "work", "acme");
+    fs.mkdirSync(path.join(home, ".config", "opencode"), { recursive: true });
+    fs.writeFileSync(
+      path.join(home, ".config", "opencode", "opencode.json"),
+      '{ "agent": { "reviewer": { "model": "acme/large" } }, "autoupdate": false }',
+    );
+    fs.mkdirSync(project, { recursive: true });
+    fs.writeFileSync(path.join(project, "opencode.json"), '{ "autoshare": true }');
+
+    const options = { home, env: {}, platform: "linux" as const };
+    const [scope] = projectScopes(project, options);
+    const state = await loadScopeState(scope, loader, options);
+    expect(state.merged?.value).toMatchObject({ agents: { reviewer: { model: "acme/large" } }, update: "disable" });
+    expect(state.merged?.value).not.toHaveProperty("agent");
+    expect(state.layerDocs[0].data).toMatchObject({ agents: { reviewer: { model: "acme/large" } } });
+    expect(state.layerDocs.find((d) => d.layer.id === scope.id)?.data).toEqual({ autoshare: true });
+    expect(state.doc.data).toEqual({ autoshare: true });
+  });
 });
