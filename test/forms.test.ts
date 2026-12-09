@@ -12,7 +12,7 @@ import {
 } from "../extension/src/lib/forms";
 import { validateConfig } from "../extension/src/lib/validate";
 import { diffToChanges } from "../extension/src/lib/migrations";
-import { toggleChange, valueBelow } from "../extension/src/lib/entries";
+import { switchesElsewhere, toggleChanges, valueBelow } from "../extension/src/lib/entries";
 import { fixture, loadBundledSchema } from "./helpers";
 
 const schema = loadBundledSchema("config");
@@ -136,14 +136,12 @@ describe("agent and command forms", () => {
   });
 
   it("enables an entry another file disables with an explicit false", () => {
-    expect(toggleChange(["agents", "a"], { disabled: true }, false, true)).toEqual({
-      path: ["agents", "a", "disabled"],
-      value: false,
-    });
-    expect(toggleChange(["agents", "a"], { disabled: true }, false)).toEqual({
-      path: ["agents", "a", "disabled"],
-      value: undefined,
-    });
+    expect(toggleChanges(["agents", "a"], { disabled: true }, false, true)).toEqual([
+      { path: ["agents", "a", "disabled"], value: false },
+    ]);
+    expect(toggleChanges(["agents", "a"], { disabled: true }, false)).toEqual([
+      { path: ["agents", "a", "disabled"], value: undefined },
+    ]);
     const layers = [
       { id: "global", data: { agents: { a: { disabled: true } } } },
       { id: "project", data: { agents: { a: {} } } },
@@ -151,6 +149,48 @@ describe("agent and command forms", () => {
     ];
     expect(valueBelow(layers, "project", ["agents", "a", "disabled"])).toBe(true);
     expect(valueBelow(layers, "global", ["agents", "a", "disabled"])).toBeUndefined();
+  });
+
+  it("removes the outdated disable alias when enabling", () => {
+    expect(toggleChanges(["agents", "a"], { disable: true }, false)).toEqual([
+      { path: ["agents", "a", "disabled"], value: undefined },
+      { path: ["agents", "a", "disable"], value: undefined },
+    ]);
+    expect(toggleChanges(["agents", "a"], { enabled: false, disable: true }, false, true)).toEqual([
+      { path: ["agents", "a", "disabled"], value: false },
+      { path: ["agents", "a", "disable"], value: undefined },
+    ]);
+  });
+
+  it("finds switches turned on by markdown files and this file's other format", () => {
+    const sources = {
+      layers: [
+        { id: "global", data: {} },
+        { id: "project", data: {} },
+      ],
+      ownId: "project",
+      ownData: { agents: { a: { hidden: true } } },
+      markdown: [
+        { id: "a", file: "/global/agents/a.md", frontmatter: { disable: true } },
+        { id: "b", file: "/project/agents/b.md", frontmatter: { hidden: true } },
+      ],
+    };
+    // Saving this file's JSON: the global markdown file still disables the agent.
+    expect(switchesElsewhere(sources, "agents", "a", { json: true })).toEqual({ hidden: false, disabled: true });
+    // Saving a markdown file: this file's JSON entry hides it.
+    expect(switchesElsewhere(sources, "agents", "a", { file: "/project/agents/a.md" })).toEqual({
+      hidden: true,
+      disabled: true,
+    });
+    // The file being edited doesn't count.
+    expect(switchesElsewhere(sources, "agents", "b", { json: true, file: "/project/agents/b.md" })).toEqual({
+      hidden: false,
+      disabled: false,
+    });
+    // Unchecked switches in the form are then written as false.
+    const values = entityFormValues("agents", {});
+    const below = switchesElsewhere(sources, "agents", "a", { json: true });
+    expect(entityFields("agents", values, {}, below).fields).toMatchObject({ hidden: undefined, disabled: false });
   });
 
   it("replaces outdated agent aliases and keeps other settings", () => {

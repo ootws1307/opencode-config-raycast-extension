@@ -11,7 +11,7 @@ import {
   moveItem,
   renameChanges,
   replaceItem,
-  toggleChange,
+  toggleChanges,
 } from "../extension/src/lib/entries";
 import {
   entityFileName,
@@ -81,9 +81,9 @@ describe("entry helpers", () => {
   });
 
   it("toggles with the key the entry already uses", () => {
-    expect(toggleChange(["s"], { enabled: true }, true)).toEqual({ path: ["s", "enabled"], value: false });
-    expect(toggleChange(["s"], {}, true)).toEqual({ path: ["s", "disabled"], value: true });
-    expect(toggleChange(["s"], { disabled: true }, false)).toEqual({ path: ["s", "disabled"], value: undefined });
+    expect(toggleChanges(["s"], { enabled: true }, true)).toEqual([{ path: ["s", "enabled"], value: false }]);
+    expect(toggleChanges(["s"], {}, true)).toEqual([{ path: ["s", "disabled"], value: true }]);
+    expect(toggleChanges(["s"], { disabled: true }, false)).toEqual([{ path: ["s", "disabled"], value: undefined }]);
   });
 
   it("moves and replaces list items", () => {
