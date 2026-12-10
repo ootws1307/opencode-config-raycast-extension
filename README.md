@@ -4,7 +4,13 @@ A [Raycast](https://raycast.com) extension to edit your [OpenCode](https://openc
 
 ![Settings of a project, with outdated settings flagged](extension/media/outdated-settings.png)
 
+**[Install it from the Raycast Store](https://www.raycast.com/ootws/opencode-config).**
+
 The extension itself, with its full description, commands and screenshots, is in [`extension/`](extension/README.md).
+
+## Where the code lives
+
+This repository is where the extension is developed. The Raycast Store builds extensions from the [raycast/extensions](https://github.com/raycast/extensions) repository, so each release is a copy of `extension/` submitted there as a pull request (in [`extensions/opencode-config`](https://github.com/raycast/extensions/tree/main/extensions/opencode-config)). When Raycast merges it, it fills in the release date in `CHANGELOG.md` and compresses the images; those changes are copied back here.
 
 ## Repository layout
 
@@ -33,7 +39,7 @@ npm run typecheck
 
 The tests use the extension's own dependencies, so install them in `extension/` first.
 
-Publish to the Raycast Store from `extension/` only, so the tests stay out of the submission:
+Publish a new version to the Raycast Store from `extension/` only, so the tests stay out of the submission. This opens or updates a pull request in raycast/extensions; add a `## [Change] - {PR_MERGE_DATE}` entry to `CHANGELOG.md` first:
 
 ```bash
 cd extension
